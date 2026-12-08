@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localroom"
+version = "0.6.0"
+description = "Offline, non-destructive desktop photo editor"
+requires-python = ">=3.11"
+dependencies = ["PySide6>=6.8,<7", "numpy>=2,<3", "Pillow>=11,<13", "rawpy>=0.25,<0.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+localroom = "localroom.quick.main:main"
+
+[tool.setuptools.packages.find]
+include = ["localroom*"]
+
+[tool.setuptools.package-data]
+localroom = ["profiles/*.icc", "profiles/*.txt", "profiles/*.md", "quick/qml/*.qml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
